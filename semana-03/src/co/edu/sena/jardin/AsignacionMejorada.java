@@ -1,62 +1,52 @@
 package co.edu.sena.jardin;
 
-import java.time.LocalDate;
-
 public class AsignacionMejorada {
-    // Atributos PRIVADOS
-    private NiñoMejorado nino;
+    private NiñoMejorado niño;
     private MaestroMejorado maestro;
     private SalonMejorado salon;
     private String horario;
-    private LocalDate fechaAsignacion;
-    private boolean activa;
 
-    // Constructor PRINCIPAL
-    public AsignacionMejorada(NiñoMejorado nino, MaestroMejorado maestro,
-                              SalonMejorado salon, String horario) {
-        setNino(nino);
+    // Constructor completo
+    public AsignacionMejorada(NiñoMejorado niño, MaestroMejorado maestro, SalonMejorado salon, String horario) {
+        setNiño(niño);
         setMaestro(maestro);
         setSalon(salon);
         setHorario(horario);
-        this.fechaAsignacion = LocalDate.now();
-        this.activa = true;
     }
 
-    // Constructor con fecha específica
-    public AsignacionMejorada(NiñoMejorado nino, MaestroMejorado maestro,
-                              SalonMejorado salon, String horario, LocalDate fecha) {
-        this(nino, maestro, salon, horario);
-        setFechaAsignacion(fecha);
+    // Constructor sin horario (por defecto "Matutino")
+    public AsignacionMejorada(NiñoMejorado niño, MaestroMejorado maestro, SalonMejorado salon) {
+        this(niño, maestro, salon, "Matutino");
     }
 
-    // GETTERS
-    public NiñoMejorado getNino() { return nino; }
-    public MaestroMejorado getMaestro() { return maestro; }
-    public SalonMejorado getSalon() { return salon; }
-    public String getHorario() { return horario; }
-    public LocalDate getFechaAsignacion() { return fechaAsignacion; }
-    public boolean isActiva() { return activa; }
+    // Getters
+    public NiñoMejorado getNiño() {
+        return niño;
+    }
 
-    // SETTERS con VALIDACIÓN
-    public void setNino(NiñoMejorado nino) {
-        if (nino == null) {
+    public MaestroMejorado getMaestro() {
+        return maestro;
+    }
+
+    public SalonMejorado getSalon() {
+        return salon;
+    }
+
+    public String getHorario() {
+        return horario;
+    }
+
+    // Setters con validación
+    public void setNiño(NiñoMejorado niño) {
+        if (niño == null) {
             throw new IllegalArgumentException("El niño no puede ser nulo");
         }
-        if (!nino.isActivo()) {
-            throw new IllegalArgumentException("El niño debe estar activo");
-        }
-        this.nino = nino;
+        this.niño = niño;
     }
 
     public void setMaestro(MaestroMejorado maestro) {
         if (maestro == null) {
             throw new IllegalArgumentException("El maestro no puede ser nulo");
-        }
-        if (!maestro.isActivo()) {
-            throw new IllegalArgumentException("El maestro debe estar activo");
-        }
-        if (!maestro.puedeAsignarMas()) {
-            throw new IllegalStateException("El maestro no puede aceptar más niños");
         }
         this.maestro = maestro;
     }
@@ -65,58 +55,51 @@ public class AsignacionMejorada {
         if (salon == null) {
             throw new IllegalArgumentException("El salón no puede ser nulo");
         }
-        if (!salon.isDisponible()) {
-            throw new IllegalStateException("El salón no está disponible");
-        }
         this.salon = salon;
     }
 
     public void setHorario(String horario) {
         String[] horariosValidos = {"Matutino", "Vespertino", "Completo"};
-        boolean valido = false;
         for (String h : horariosValidos) {
             if (h.equals(horario)) {
-                valido = true;
-                break;
+                this.horario = horario;
+                return;
             }
         }
-        if (!valido) {
-            throw new IllegalArgumentException("Horario inválido");
-        }
-        this.horario = horario;
+        throw new IllegalArgumentException("Horario no válido. Use: Matutino, Vespertino o Completo");
     }
 
-    public void setFechaAsignacion(LocalDate fechaAsignacion) {
-        if (fechaAsignacion == null || fechaAsignacion.isAfter(LocalDate.now())) {
-            throw new IllegalArgumentException("Fecha inválida");
-        }
-        this.fechaAsignacion = fechaAsignacion;
-    }
-
-    public void setActiva(boolean activa) {
-        this.activa = activa;
-    }
-
-    // Métodos de negocio
+    // Método de negocio
     public boolean validarAsignacion() {
-        if (!activa) return false;
-        if (!nino.isActivo()) return false;
-        if (!maestro.isActivo()) return false;
-        if (!salon.isDisponible()) return false;
-        return salon.puedeAlbergar(1); // 1 niño en esta asignación
+        // Verificar que el niño esté activo
+        if (!niño.isActivo()) {
+            return false;
+        }
+
+        // Verificar que el salón esté disponible
+        if (!salon.isDisponible()) {
+            return false;
+        }
+
+        // Verificar que el horario sea válido para el niño (ejemplo: niños pequeños no en vespertino)
+        if (niño.getEdad() < 3 && horario.equals("Vespertino")) {
+            return false;
+        }
+
+        return true;
     }
 
-    public int calcularDiasAsignacion() {
-        return (int) java.time.temporal.ChronoUnit.DAYS.between(fechaAsignacion, LocalDate.now());
+    // Método privado auxiliar
+    private boolean esAsignacionCompleta() {
+        return horario.equals("Completo");
     }
 
-    public String getResumen() {
-        return String.format("Asignación: %s con %s en %s (%s) - Fecha: %s - %s",
-                nino.getNombre(), maestro.getNombre(), salon.getCodigo(),
-                horario, fechaAsignacion, activa ? "ACTIVA" : "INACTIVA");
-    }
-
-    public boolean esAsignacionReciente() {
-        return calcularDiasAsignacion() <= 7; // Menos de una semana
+    // Método público
+    public String obtenerResumen() {
+        return String.format("Asignación: %s con %s en %s (%s)",
+                niño.getNombre(),
+                maestro.getNombre(),
+                salon.getCodigo(),
+                horario);
     }
 }

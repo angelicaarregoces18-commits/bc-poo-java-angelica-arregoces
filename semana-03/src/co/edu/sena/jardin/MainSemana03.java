@@ -2,43 +2,80 @@ package co.edu.sena.jardin;
 
 public class MainSemana03 {
     public static void main(String[] args) {
-        System.out.println("=== SEMANA 3: DEMOSTRACIÓN ENCAPSULACIÓN ===\n");
+        System.out.println("=== SEMANA 3: ENCAPSULACIÓN Y CONSTRUCTORES ===\n");
 
-        // 1. Crear objetos con diferentes constructores
+        // 1. Demostrar constructores sobrecargados
+        System.out.println("1. CONSTRUCTORES SOBRECARGADOS:");
+
         NiñoMejorado niño1 = new NiñoMejorado("Ana", 4, "María");
-        NiñoMejorado niño2 = new NiñoMejorado("Carlos", 3); // Constructor alternativo
+        NiñoMejorado niño2 = new NiñoMejorado("Carlos", 5);
 
-        // 2. Demostrar validación en setters
-        System.out.println("1. Demostración validación en setters:");
+        MaestroMejorado maestro1 = new MaestroMejorado("Laura", "Desarrollo Infantil", 5, 2000000);
+        MaestroMejorado maestro2 = new MaestroMejorado("Carlos", "Música", 3);
+
+        SalonMejorado salon1 = new SalonMejorado("A-101", 25, "Párvulos");
+        SalonMejorado salon2 = new SalonMejorado("B-202", 15, "Lactantes", false);
+
+        ActividadMejorada actividad1 = new ActividadMejorada("Pintura", "Artística", 45, "Pinceles y témperas");
+        ActividadMejorada actividad2 = new ActividadMejorada("Juego Libre", "Recreativa", 30);
+
+        System.out.println("Niño 1: " + niño1.getNombre() + " - " + niño1.getNombreAcudiente());
+        System.out.println("Niño 2: " + niño2.getNombre() + " - " + niño2.getNombreAcudiente());
+        System.out.println("Maestro 1: " + maestro1.getNombre() + " - Salario: " + maestro1.getSalario());
+        System.out.println("Maestro 2: " + maestro2.getNombre() + " - Salario: " + maestro2.getSalario());
+        System.out.println("Salón 1: " + salon1.getCodigo() + " - Disponible: " + salon1.isDisponible());
+        System.out.println("Salón 2: " + salon2.getCodigo() + " - Disponible: " + salon2.isDisponible());
+        System.out.println("Actividad 1: " + actividad1.getNombre() + " - Material: " + actividad1.getMaterial());
+        System.out.println("Actividad 2: " + actividad2.getNombre() + " - Material: " + actividad2.getMaterial());
+
+        // 2. Demostrar validaciones en setters
+        System.out.println("\n2. VALIDACIONES EN SETTERS:");
+
         try {
-            niño1.setEdad(15); // Esto debe fallar
-            System.out.println("Edad asignada: 15");
+            niño1.setEdad(15); // Esto debe lanzar excepción
         } catch (IllegalArgumentException e) {
-            System.out.println("✓ Error capturado: " + e.getMessage());
+            System.out.println("Error al set edad: " + e.getMessage());
         }
 
-        // 3. Demostrar uso de getters
-        System.out.println("\n2. Demostración getters:");
-        System.out.println("Niño: " + niño1.getNombre());
-        System.out.println("Edad: " + niño1.getEdad());
-        System.out.println("Acudiente: " + niño1.getNombreAcudiente());
-        System.out.println("Grupo: " + niño1.determinarGrupo());
+        try {
+            salon1.setCodigo("101"); // Formato incorrecto
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error al set código: " + e.getMessage());
+        }
 
-        // 4. Crear otras clases mejoradas
-        System.out.println("\n3. Creación de otras clases mejoradas:");
-        SalonMejorado salon1 = new SalonMejorado("A-101", 25, "Párvulos");
-        MaestroMejorado maestro1 = new MaestroMejorado("Laura", "Desarrollo Infantil", 5);
+        try {
+            actividad1.setTipo("Incorrecto"); // Tipo no válido
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error al set tipo: " + e.getMessage());
+        }
 
-        System.out.println("✓ Salón creado: " + salon1.getCodigo());
-        System.out.println("✓ Maestro creado: " + maestro1.getNombre());
+        // 3. Demostrar métodos de negocio y métodos privados a través de públicos
+        System.out.println("\n3. MÉTODOS DE NEGOCIO Y ENCAPSULACIÓN:");
 
-        // 5. Demostrar this()
-        System.out.println("\n4. Demostración de this():");
-        NiñoMejorado niño3 = new NiñoMejorado("Pedro", 5);
-        System.out.println("Niño creado con constructor alternativo:");
-        System.out.println("  Nombre: " + niño3.getNombre());
-        System.out.println("  Acudiente (por defecto): " + niño3.getNombreAcudiente());
+        System.out.println("Niño 1 - Grupo: " + niño1.determinarGrupo());
+        System.out.println("Niño 1 - " + niño1.obtenerInformacionAcudiente());
 
-        System.out.println("\n=== DEMOSTRACIÓN COMPLETADA ===");
+        System.out.println("Maestro 1 - Bono: " + maestro1.calcularBono());
+        System.out.println("Maestro 1 - Nivel: " + maestro1.obtenerNivelExperiencia());
+
+        System.out.println("Salón 1 - ¿Puede albergar 30 niños?: " + salon1.puedeAlbergar(30));
+        System.out.println("Salón 1 - Requisitos: " + salon1.obtenerRequisitos());
+
+        System.out.println("Actividad 1 - ¿Es larga?: " + actividad1.esActividadLarga());
+        System.out.println("Actividad 1 - " + actividad1.obtenerRequisitosMaterial());
+
+        // 4. Demostrar AsignacionMejorada
+        System.out.println("\n4. ASIGNACIÓN MEJORADA:");
+
+        AsignacionMejorada asignacion1 = new AsignacionMejorada(niño1, maestro1, salon1, "Matutino");
+        System.out.println(asignacion1.obtenerResumen());
+        System.out.println("¿Asignación válida?: " + asignacion1.validarAsignacion());
+
+        // Asignación no válida (salón no disponible)
+        AsignacionMejorada asignacion2 = new AsignacionMejorada(niño2, maestro2, salon2);
+        System.out.println("\n" + asignacion2.obtenerResumen());
+        System.out.println("¿Asignación válida?: " + asignacion2.validarAsignacion());
+
+        System.out.println("\n=== FIN DE DEMOSTRACIÓN ===");
     }
 }

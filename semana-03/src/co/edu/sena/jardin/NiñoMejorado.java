@@ -6,26 +6,42 @@ public class NiñoMejorado {
     private String nombreAcudiente;
     private boolean activo;
 
-    // Constructor PRINCIPAL
-    public NiñoMejorado(String nombre, int edad, String nombreAcudiente) {
+    // Constructor completo
+    public NiñoMejorado(String nombre, int edad, String nombreAcudiente, boolean activo) {
         setNombre(nombre);
         setEdad(edad);
         setNombreAcudiente(nombreAcudiente);
-        this.activo = true;
+        setActivo(activo);
     }
 
-    // Constructor ALTERNATIVO (solo nombre y edad)
+    // Constructor sin activo (por defecto true)
+    public NiñoMejorado(String nombre, int edad, String nombreAcudiente) {
+        this(nombre, edad, nombreAcudiente, true);
+    }
+
+    // Constructor mínimo (sin acudiente, por defecto "Sin acudiente")
     public NiñoMejorado(String nombre, int edad) {
-        this(nombre, edad, "Sin acudiente registrado");
+        this(nombre, edad, "Sin acudiente", true);
     }
 
-    // GETTERS
-    public String getNombre() { return nombre; }
-    public int getEdad() { return edad; }
-    public String getNombreAcudiente() { return nombreAcudiente; }
-    public boolean isActivo() { return activo; }
+    // Getters
+    public String getNombre() {
+        return nombre;
+    }
 
-    // SETTERS con VALIDACIÓN
+    public int getEdad() {
+        return edad;
+    }
+
+    public String getNombreAcudiente() {
+        return nombreAcudiente;
+    }
+
+    public boolean isActivo() {
+        return activo;
+    }
+
+    // Setters con validación
     public void setNombre(String nombre) {
         if (nombre == null || nombre.trim().isEmpty()) {
             throw new IllegalArgumentException("El nombre no puede estar vacío");
@@ -35,14 +51,14 @@ public class NiñoMejorado {
 
     public void setEdad(int edad) {
         if (edad < 1 || edad > 10) {
-            throw new IllegalArgumentException("Edad debe ser entre 1 y 10 años");
+            throw new IllegalArgumentException("La edad debe estar entre 1 y 10 años");
         }
         this.edad = edad;
     }
 
     public void setNombreAcudiente(String nombreAcudiente) {
         if (nombreAcudiente == null || nombreAcudiente.trim().isEmpty()) {
-            throw new IllegalArgumentException("Nombre del acudiente no puede estar vacío");
+            throw new IllegalArgumentException("El nombre del acudiente no puede estar vacío");
         }
         this.nombreAcudiente = nombreAcudiente;
     }
@@ -51,11 +67,25 @@ public class NiñoMejorado {
         this.activo = activo;
     }
 
-    // Método mejorado
+    // Método de negocio
     public String determinarGrupo() {
         if (edad <= 2) return "Lactantes";
         if (edad <= 4) return "Párvulos";
         if (edad <= 6) return "Pre-jardín";
         return "No aplica";
+    }
+
+    // Método privado auxiliar (para demostrar encapsulación)
+    private boolean tieneAcudienteRegistrado() {
+        return !nombreAcudiente.equals("Sin acudiente");
+    }
+
+    // Método público que usa el método privado
+    public String obtenerInformacionAcudiente() {
+        if (tieneAcudienteRegistrado()) {
+            return "Acudiente: " + nombreAcudiente;
+        } else {
+            return "No tiene acudiente registrado";
+        }
     }
 }

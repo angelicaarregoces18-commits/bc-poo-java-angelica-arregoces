@@ -1,67 +1,65 @@
 package co.edu.sena.jardin;
 
 public class SalonMejorado {
-    // Atributos PRIVADOS
     private String codigo;
-    private int capacidadMaxima;
-    private String nivelEducativo;
-    private boolean aireAcondicionado;
+    private int capacidad;
+    private String nivel;
     private boolean disponible;
 
-    // Constructor PRINCIPAL (con validación en setters)
-    public SalonMejorado(String codigo, int capacidadMaxima, String nivelEducativo,
-                         boolean aireAcondicionado) {
+    // Constructor completo
+    public SalonMejorado(String codigo, int capacidad, String nivel, boolean disponible) {
         setCodigo(codigo);
-        setCapacidadMaxima(capacidadMaxima);
-        setNivelEducativo(nivelEducativo);
-        setAireAcondicionado(aireAcondicionado);
-        this.disponible = true;
+        setCapacidad(capacidad);
+        setNivel(nivel);
+        setDisponible(disponible);
     }
 
-    // Constructor ALTERNATIVO (sin aire acondicionado especificado)
-    public SalonMejorado(String codigo, int capacidadMaxima, String nivelEducativo) {
-        this(codigo, capacidadMaxima, nivelEducativo, true); // Por defecto con aire
+    // Constructor sin disponibilidad (por defecto true)
+    public SalonMejorado(String codigo, int capacidad, String nivel) {
+        this(codigo, capacidad, nivel, true);
     }
 
-    // GETTERS
-    public String getCodigo() { return codigo; }
-    public int getCapacidadMaxima() { return capacidadMaxima; }
-    public String getNivelEducativo() { return nivelEducativo; }
-    public boolean isAireAcondicionado() { return aireAcondicionado; }
-    public boolean isDisponible() { return disponible; }
+    // Getters
+    public String getCodigo() {
+        return codigo;
+    }
 
-    // SETTERS con VALIDACIÓN
+    public int getCapacidad() {
+        return capacidad;
+    }
+
+    public String getNivel() {
+        return nivel;
+    }
+
+    public boolean isDisponible() {
+        return disponible;
+    }
+
+    // Setters con validación
     public void setCodigo(String codigo) {
         if (codigo == null || !codigo.matches("[A-Z]-\\d{3}")) {
-            throw new IllegalArgumentException("Código debe ser A-001, B-102, etc.");
+            throw new IllegalArgumentException("El código debe tener el formato A-001");
         }
         this.codigo = codigo;
     }
 
-    public void setCapacidadMaxima(int capacidadMaxima) {
-        if (capacidadMaxima < 5 || capacidadMaxima > 30) {
-            throw new IllegalArgumentException("Capacidad debe ser entre 5 y 30 niños");
+    public void setCapacidad(int capacidad) {
+        if (capacidad < 5 || capacidad > 30) {
+            throw new IllegalArgumentException("La capacidad debe estar entre 5 y 30");
         }
-        this.capacidadMaxima = capacidadMaxima;
+        this.capacidad = capacidad;
     }
 
-    public void setNivelEducativo(String nivelEducativo) {
+    public void setNivel(String nivel) {
         String[] nivelesValidos = {"Lactantes", "Párvulos", "Pre-jardín"};
-        boolean valido = false;
-        for (String nivel : nivelesValidos) {
-            if (nivel.equals(nivelEducativo)) {
-                valido = true;
-                break;
+        for (String n : nivelesValidos) {
+            if (n.equals(nivel)) {
+                this.nivel = nivel;
+                return;
             }
         }
-        if (!valido) {
-            throw new IllegalArgumentException("Nivel educativo inválido");
-        }
-        this.nivelEducativo = nivelEducativo;
-    }
-
-    public void setAireAcondicionado(boolean aireAcondicionado) {
-        this.aireAcondicionado = aireAcondicionado;
+        throw new IllegalArgumentException("Nivel no válido. Use: Lactantes, Párvulos o Pre-jardín");
     }
 
     public void setDisponible(boolean disponible) {
@@ -69,13 +67,21 @@ public class SalonMejorado {
     }
 
     // Método de negocio
-    public boolean puedeAlbergar(int cantidadNinos) {
-        return cantidadNinos <= capacidadMaxima && disponible;
+    public boolean puedeAlbergar(int cantidadNiños) {
+        return cantidadNiños <= capacidad;
     }
 
-    public String getInformacionCompleta() {
-        return String.format("Salón %s - %s (Capacidad: %d, Aire: %s, Disponible: %s)",
-                codigo, nivelEducativo, capacidadMaxima,
-                aireAcondicionado ? "Sí" : "No", disponible ? "Sí" : "No");
+    // Método privado auxiliar
+    private boolean esParaLactantes() {
+        return nivel.equals("Lactantes");
+    }
+
+    // Método público
+    public String obtenerRequisitos() {
+        if (esParaLactantes()) {
+            return "Este salón requiere cunas y cambiadores";
+        } else {
+            return "Este salón requiere mesas y sillas pequeñas";
+        }
     }
 }
