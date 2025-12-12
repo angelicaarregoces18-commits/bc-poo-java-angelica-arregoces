@@ -1,0 +1,51 @@
+package co.edu.sena.jardin;
+
+public class Nino {
+    private String nombre;
+    private int edad;
+    private String nombreAcudiente;
+    private boolean activo;
+
+
+    public Nino(String nombre, int edad, String nombreAcudiente) {
+        this.nombre = nombre;
+        this.edad = edad;
+        this.nombreAcudiente = nombreAcudiente;
+        this.activo = true;
+    }
+    public void mostrarInformacion() {
+        System.out.println("=== INFORMACIÓN DEL NIÑO ===");
+        System.out.println("Nombre: " + nombre);
+        System.out.println("Edad: " + edad + " años");
+        System.out.println("Acudiente: " + nombreAcudiente);
+        System.out.println("Estado: " + (activo ? "ACTIVO" : "RETIRADO"));
+    }
+
+    public String determinarGrupo() {
+        if (edad >= 1 && edad <= 2) {
+            return "Lactantes";
+        } else if (edad >= 3 && edad <= 4) {
+            return "Párvulos";
+        } else if (edad >= 5 && edad <= 6) {
+            return "Pre-jardín";
+        } else {
+            return "No aplica";
+        }
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public int getEdad() {
+        return edad;
+    }
+
+    public void setActivo(boolean activo) {
+        this.activo = activo;
+    }
+
+    public boolean puedeIngresar() {
+        return edad >= 1 && edad <= 6;
+    }
+}
