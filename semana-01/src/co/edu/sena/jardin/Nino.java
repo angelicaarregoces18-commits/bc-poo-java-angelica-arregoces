@@ -1,18 +1,16 @@
 package co.edu.sena.jardin;
 
-public class Niño {
+public class Nino {
     private String nombre;
     private int edad;
     private String nombreAcudiente;
-    private String alergias;
     private boolean activo;
 
-    // Constructor
-    public Niño(String nombre, int edad, String nombreAcudiente, String alergias) {
+
+    public Nino(String nombre, int edad, String nombreAcudiente, String alergias) {
         this.nombre = nombre;
         this.edad = edad;
         this.nombreAcudiente = nombreAcudiente;
-        this.alergias = alergias;
         this.activo = true;  // Por defecto activo
     }
     public void mostrarInformacion() {
@@ -20,7 +18,6 @@ public class Niño {
         System.out.println("Nombre: " + nombre);
         System.out.println("Edad: " + edad + " años");
         System.out.println("Acudiente: " + nombreAcudiente);
-        System.out.println("Alergias: " + alergias);
         System.out.println("Estado: " + (activo ? "ACTIVO" : "RETIRADO"));
     }
 
@@ -38,6 +35,10 @@ public class Niño {
 
     public String getNombre() {
         return nombre;
+    }
+
+    public int getEdad() {
+        return edad;
     }
 
     public void setActivo(boolean activo) {

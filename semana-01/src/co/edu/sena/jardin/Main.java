@@ -4,15 +4,12 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("=== SISTEMA DE GESTIÓN DEL JARDÍN INFANTIL ===\n");
 
-        // Crear 2 maestros
         Maestros maestro1 = new Maestros("Laura Gómez", "Desarrollo Infantil", 5);
         Maestros maestro2 = new Maestros("Carlos Ruiz", "Educación Especial", 3);
 
-        // Crear 2 niños
-        Niño nino1 = new Niño("Sofía Pérez", 4, "María Pérez", "Ninguna");
-        Niño nino2 = new Niño("Juan López", 6, "Ana López", "Polen");
+        Nino nino1 = new Nino("Sofía Pérez", 4, "María Pérez", "Ninguna");
+        Nino nino2 = new Nino("Juan López", 6, "Ana López", "Polen");
 
-        // Mostrar información
         System.out.println("--- MAESTROS DEL JARDÍN ---");
         maestro1.mostrarDatos();
         System.out.println();
