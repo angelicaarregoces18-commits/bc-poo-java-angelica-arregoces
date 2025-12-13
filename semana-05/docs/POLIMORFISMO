@@ -1,0 +1,39 @@
+# Polimorfismo - Semana 05
+
+## 1. Sobrecarga (Overloading)
+
+### Métodos sobrecargados en `SistemaJardin`:
+1. **buscar(String nombre)** → Busca niño por nombre exacto
+2. **buscar(int edadMin, int edadMax)** → Busca niños por rango de edad
+3. **buscar(String especialidad)** → Busca maestros por especialidad
+
+### Justificación:
+En un jardín infantil necesitamos buscar personas de diferentes maneras según el contexto.
+
+## 2. Sobrescritura (Overriding)
+
+### Métodos sobrescritos:
+| Método | Persona (padre) | NiñoHerencia | MaestroHerencia |
+|--------|----------------|--------------|-----------------|
+| `calcularCosto()` | Retorna 0.0 | Retorna mensualidad según edad | Retorna salario + 10% beneficios |
+| `obtenerDetalle()` | Retorna datos básicos | Retorna info + nivel educativo | Retorna info + especialidad + salario |
+
+## 3. Polimorfismo Dinámico
+
+### Ejemplo en `GestorFinanciero`:
+```java
+public double calcularTotal(ArrayList<Persona> personas) {
+    double total = 0;
+    for (Persona persona : personas) {
+        total += persona.calcularCosto();
+    }
+    return total;
+}
+4. Beneficios del Polimorfismo
+Código más limpio
+
+Extensibilidad
+
+Mantenibilidad
+
+text
